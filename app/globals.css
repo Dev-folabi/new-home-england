@@ -1,0 +1,236 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* NEHomeMag Brand System */
+  
+  /* Backgrounds */
+  --white: #FFFFFF;
+  --cream: #FAF8F5;
+  --warm-gray: #F4F1EC;
+  --warm-gray-2: #EDE9E2;
+  
+  /* Brand Colors */
+  --forest: #2C4A3E;
+  --forest-light: #3D6357;
+  --forest-pale: #E8F0EE;
+  --gold: #B8965A;
+  --gold-light: #D4B483;
+  --gold-pale: #F5EDD9;
+  
+  /* Text */
+  --text-primary: #1E1E1E;
+  --text-secondary: #4A4A4A;
+  --text-muted: #8A8A8A;
+  --text-inverse: #FFFFFF;
+  
+  /* Borders */
+  --border-light: #EEEBE5;
+  --border: #DDD9D1;
+  --border-dark: #C8C3BA;
+  
+  /* Status Colors */
+  --success: #2C6E49;
+  --success-light: #D6EDDF;
+  --warning: #92660A;
+  --warning-light: #FEF3C7;
+  --error: #C0392B;
+  --error-light: #FEE2E2;
+  --info: #1A5276;
+  --info-light: #D4E6F1;
+  
+  /* Shadcn Mappings */
+  --background: var(--cream);
+  --foreground: var(--text-primary);
+  --card: var(--white);
+  --card-foreground: var(--text-primary);
+  --popover: var(--white);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--forest);
+  --primary-foreground: var(--white);
+  --secondary: var(--warm-gray);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--warm-gray);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--gold);
+  --accent-foreground: var(--white);
+  --destructive: var(--error);
+  --destructive-foreground: var(--white);
+  --border: var(--border-light);
+  --input: var(--border);
+  --ring: var(--forest);
+  --radius: 0.125rem;
+}
+
+@theme inline {
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Georgia', serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius));
+  --radius-md: calc(var(--radius) + 2px);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+  
+  /* Custom NEHomeMag colors for Tailwind */
+  --color-white: var(--white);
+  --color-cream: var(--cream);
+  --color-warm-gray: var(--warm-gray);
+  --color-warm-gray-2: var(--warm-gray-2);
+  --color-forest: var(--forest);
+  --color-forest-light: var(--forest-light);
+  --color-forest-pale: var(--forest-pale);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-gold-pale: var(--gold-pale);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+  --color-border-light: var(--border-light);
+  --color-border-default: var(--border);
+  --color-border-dark: var(--border-dark);
+  --color-success: var(--success);
+  --color-success-light: var(--success-light);
+  --color-warning: var(--warning);
+  --color-warning-light: var(--warning-light);
+  --color-error: var(--error);
+  --color-error-light: var(--error-light);
+  --color-info: var(--info);
+  --color-info-light: var(--info-light);
+}
+
+@layer base {
+  * {
+    @apply border-border-light;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-cream text-text-primary antialiased;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  
+  ::selection {
+    background: rgba(44, 74, 62, 0.15);
+    color: var(--forest);
+  }
+  
+  ::-webkit-scrollbar {
+    width: 5px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--warm-gray);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-dark);
+    border-radius: 3px;
+  }
+}
+
+/* Typography utilities */
+.text-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+
+.heading-serif {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+/* Button base styles */
+.btn-primary {
+  @apply bg-forest text-white px-8 py-3.5 text-xs font-semibold uppercase tracking-widest transition-all duration-200 rounded-sm;
+}
+
+.btn-primary:hover {
+  @apply bg-forest-light;
+}
+
+.btn-secondary {
+  @apply bg-transparent border border-forest text-forest px-8 py-3.5 text-xs font-semibold uppercase tracking-widest transition-all duration-200 rounded-sm;
+}
+
+.btn-secondary:hover {
+  background: rgba(44, 74, 62, 0.05);
+}
+
+.btn-gold {
+  @apply bg-gold text-white px-8 py-3.5 text-xs font-semibold uppercase tracking-widest transition-all duration-200 rounded-sm;
+}
+
+.btn-gold:hover {
+  @apply bg-gold-light;
+}
+
+.btn-ghost {
+  @apply bg-transparent text-forest px-0 py-2 text-sm font-medium transition-all duration-200;
+}
+
+.btn-ghost:hover {
+  text-decoration: underline;
+}
+
+/* Card styles */
+.card-base {
+  @apply bg-white border border-border-light rounded transition-all duration-200;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.card-base:hover {
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Input styles */
+.input-base {
+  @apply border border-border-default rounded-sm px-4 py-3 text-sm w-full transition-all duration-200;
+}
+
+.input-base:focus {
+  @apply border-forest outline-none;
+  box-shadow: 0 0 0 3px rgba(44, 74, 62, 0.1);
+}
+
+/* Badge styles */
+.badge-base {
+  @apply rounded-sm px-2.5 py-1 text-xs uppercase tracking-wide font-medium;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
